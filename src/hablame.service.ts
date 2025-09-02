@@ -13,10 +13,11 @@ export interface ISMSHablame {
   
 export class HablameService {
   async sendSms(smsParams: ISMSHablame) {
+    console.log("Enviando SMS con los siguientes parámetros:", smsParams);
     const message: SMSHablame = new SMSHablame(
       smsParams.toNumber,
       smsParams.content,
-      smsParams.isPriority,
+    //  smsParams.isPriority,
       smsParams.isFlash,
       ""
     );
@@ -24,6 +25,7 @@ export class HablameService {
       const postMessage = message.postMessage();
       // Realizar la solicitud POST utilizando las variables de entorno
       const response = await axios.post(process.env.SMS_API, postMessage);
+      console.log("Respuesta del servidor:", response.data);
     } catch (error) {
       console.error("Error:", error);
       console.log("SMS_API:", process.env.SMS_API);

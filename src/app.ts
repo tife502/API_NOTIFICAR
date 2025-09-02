@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 
 const app = express();
-const PORT = 6020;
+const PORT = 6120;
 
 // Middleware para manejo de CORS
 const allowedOrigins = [
@@ -23,9 +23,11 @@ const allowedOrigins = [
   // red de CLARO
   "http://186.87.165.129:3070",
   "http://186.87.165.129:5173",
+  
 
   "http://192.168.0.150:3070",
   "http://192.168.0.150:5173",
+  "http://181.62.138.185:6102",
 
   "http://localhost:5173",
 
@@ -58,7 +60,7 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
   fs.appendFile(logPath, errorMessage, (error) => {
     if (error) {
       console.error("Error al guardar el error en el archivo de log:", error);
-    }
+    } 
   });
   
   // Enviar una respuesta adecuada al cliente
@@ -79,9 +81,10 @@ const servicioNotif = new HablameService();
 
 // Ruta para enviar SMS
 app.post("/notificarViaSMS", async (req: Request, res: Response) => {
-  console.log("salio un mensaje");
   const smsMensajeHablame: ISMSHablame = req.body;
-  res.status(200).send(await servicioNotif.sendSms(smsMensajeHablame));
+ //console.log( smsMensajeHablame);
+ res.status(200).send(await servicioNotif.sendSms(smsMensajeHablame));
+ console.log("salio un mensaje");
 });
 
 app.listen(PORT, () => {
